@@ -1,0 +1,31 @@
+experiment:
+  seed: 42
+  length_m: 50.0
+  spatial_resolution_m: 0.01
+  gauge_length_m: 0.5
+  routing: linear
+sensing:
+  principle: rayleigh
+  df_depsilon_Hz_per_microstrain: 1.2
+loading:
+  type: dynamic
+  cases:
+  - name: sine_load
+  amplitude_microstrain: 100.0
+  frequency_hz: 1.0
+  phase_deg: 0.0
+  window_s: 10.0
+thermal:
+  delta_T_C: 0.0
+noise:
+  amplitude_std: 0.02
+  phase_std: 0.01
+  spatial_decorr_m: 0.2
+processing:
+  denoise: median
+  median_kernel_pts: 5
+  drift_remove: true
+  segmentation: none
+output:
+  save_csv: true
+  save_plot: true

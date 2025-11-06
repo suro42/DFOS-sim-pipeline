@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+
+# Data
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+
+# Notebooks
+.ipynb_checkpoints/
+
+
+# Build
+*.egg-info/
+dist/
+build/
+
+
+# OS
+.DS_Store
+Thumbs.db

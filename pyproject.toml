@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfos-pipeline"
+version = "0.1.0"
+description = "DFOS Simulation & Signal-Processing Pipeline"
+authors = [{ name = "Omar Ettaouaje", email = "omar.ettaouaje@gmail.com" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "typer>=0.12",
+  "pydantic>=2.8",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "pre-commit>=3.7", "ipykernel"]
+
+[project.scripts]
+dfos = "dfos.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = [
+  "dfos",
+  "dfos.sensing",
+  "dfos.fiber",
+  "dfos.loading",
+  "dfos.synth",
+  "dfos.noise",
+  "dfos.processing",
+  "dfos.outputs",
+  "dfos.extensions",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
